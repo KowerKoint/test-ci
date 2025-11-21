@@ -16,8 +16,11 @@ jobs:
 
       - name: Install boost
         uses: MarkusJx/install-boost@v2
+        id: install-boost
         with:
           boost_version: 1.73.0
 
       - name: Install qulacs
         run: pip install qulacs==0.6.12
+        env:
+          BOOST_ROOT: ${{ steps.install-boost.outputs.BOOST_ROOT }}
