@@ -1,0 +1,23 @@
+name: Test
+
+on:
+  push:
+jobs:
+  install-qulacs:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: Setup cmake
+        uses: lukka/get-cmake@latest
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.14
+
+      - name: Install boost
+        uses: MarkusJx/install-boost@v2
+        with:
+          boost_version: 1.73.0
+
+      - name: Install qulacs
+        run: pip install qulacs==0.6.12
